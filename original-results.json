@@ -1,0 +1,48 @@
+{
+  "source": "original",
+  "sha256": "f233fc470e904201f35310d061cb46ca0a6bc7ca5c3e428b769fb4f87f69929b",
+  "raw_counts_0_1": [
+    91500,
+    8500
+  ],
+  "unique_vectors": 96055,
+  "conflicting_vectors": 91,
+  "split_counts_0_1": {
+    "train": [
+      52543,
+      5035
+    ],
+    "validation": [
+      17515,
+      1678
+    ],
+    "test": [
+      17515,
+      1678
+    ]
+  },
+  "model": "MLPClassifier(early_stopping=True, hidden_layer_sizes=(32,), max_iter=300,\n              random_state=42)",
+  "threshold": 0.42,
+  "cv_f1": [
+    0.73794,
+    0.73923,
+    0.73605,
+    0.75619
+  ],
+  "confusion_matrix": [
+    [
+      17444,
+      71
+    ],
+    [
+      524,
+      1154
+    ]
+  ],
+  "precision": 0.9420408163265306,
+  "recall": 0.6877234803337307,
+  "f1": 0.7950396141922149,
+  "roc_auc": 0.9733094092344482,
+  "majority_f1": 0.0,
+  "verified_inference_rows": 19193
+}

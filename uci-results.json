@@ -1,0 +1,47 @@
+{
+  "source": "uci",
+  "sha256": "7889d9d0beb7dd1ccc58da99f72763f16afb259b5dbbaa086f8195366ff66137",
+  "raw_counts_0_1": [
+    200,
+    320
+  ],
+  "unique_vectors": 251,
+  "conflicting_vectors": 0,
+  "split_counts_0_1": {
+    "train": [
+      47,
+      103
+    ],
+    "validation": [
+      15,
+      35
+    ],
+    "test": [
+      16,
+      35
+    ]
+  },
+  "model": "LogisticRegression(C=0.1, max_iter=500)",
+  "threshold": 0.5,
+  "cv_f1": [
+    0.91808,
+    0.89156,
+    0.30599,
+    0.01852
+  ],
+  "confusion_matrix": [
+    [
+      13,
+      3
+    ],
+    [
+      7,
+      28
+    ]
+  ],
+  "precision": 0.9032258064516129,
+  "recall": 0.8,
+  "f1": 0.8484848484848485,
+  "roc_auc": 0.9214285714285715,
+  "majority_f1": 0.813953488372093
+}

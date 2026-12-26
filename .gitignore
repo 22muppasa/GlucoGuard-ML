@@ -5,3 +5,5 @@ __pycache__/
 *.csv
 *.joblib
 *.pkl
+
+!data/diabetes_data_upload.csv
