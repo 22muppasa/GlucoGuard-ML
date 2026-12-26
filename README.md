@@ -4,6 +4,21 @@ A FastAPI service backed by a neural network trained from the original **100,000
 
 [Interactive validation results](https://22muppasa.github.io/smportfolio/#glucoguard) · [Training pipeline](train.py) · [Held-out report](original-results.json) · [Data sources](data/README.md)
 
+## How much do the lab measurements matter?
+
+On the same 19,193 test rows, removing HbA1c and blood glucose from a logistic baseline reduced average precision from 0.816 to 0.317. Both logistic models used the same training rows, fold-independent fixed settings and training-only preprocessing. This comparison probes feature dependence in the baseline. It does not measure causation or change the deployed network.
+
+| Model | Average precision ↑ | Brier score ↓ |
+| --- | ---: | ---: |
+| Training prevalence | 0.087 | 0.0798 |
+| Logistic without lab measurements | 0.317 | 0.0685 |
+| Logistic with all fields | 0.816 | 0.0329 |
+| Exported network | 0.871 | 0.0251 |
+
+The Brier score averages squared probability errors. Aggregate scores hide local differences. Among 77 rows scored from 0.80 up to 0.90, the network averaged 0.854 while 0.987 of labels were positive. Small bins are noisy. Scores should not be interpreted as personal medical probabilities.
+
+[All ten bins and baseline metrics](diagnostics.json) · [Reproduction code](diagnostics.py). With an authorized original CSV, run `python diagnostics.py path/to/diabetes_prediction_dataset.csv`. This is a post-hoc analysis of an existing test set, with no additional model selection.
+
 ## What the model learned
 
 The model classifies the dataset’s diabetes label from eight fields including age, BMI, HbA1c and blood glucose. The measurements may already reflect the condition. This is a retrospective classification exercise with no clinical validation or evidence of future risk prediction.
